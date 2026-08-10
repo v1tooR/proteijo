@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Política de Privacidade | Proteijo</title>
+<meta name="description" content="Como a Proteijo coleta, usa e protege seus dados pessoais, e como você exerce seus direitos previstos na LGPD."/>
+<meta name="robots" content="index, follow"/>
+<meta name="author" content="Proteijo"/>
+<meta name="theme-color" content="#EA1C24" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#6B1815" media="(prefers-color-scheme: dark)"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+
+<link rel="canonical" href="https://proteijo.com.br/privacidade.html"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"/>
+<link rel="manifest" href="/site.webmanifest"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://proteijo.com.br/privacidade.html"/>
+<meta property="og:site_name" content="Proteijo"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:title" content="Política de Privacidade | Proteijo"/>
+<meta property="og:description" content="Como a Proteijo coleta, usa e protege seus dados pessoais."/>
+<meta property="og:image" content="https://proteijo.com.br/assets/seo/og-proteijo.jpg"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Mulish:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS — Design System Proteijo
+═══════════════════════════════════════════ */
+:root {
+  --red:#EA1C24; --red-700:#C2151B; --red-900:#8F1016;
+  --vinho:#6B1815;
+  --queijo:#FAAD3D; --queijo-600:#F2962E; --queijo-100:#FDEBCB; --queijo-50:#FBF1DD;
+  --creme:#FBF4E9; --card:#FFFDF8; --bege:#F3E5CE; --line:#E7D6BC;
+  --marrom:#3A2A22; --marrom-2:#6E5A4E; --branco:#FFFFFF;
+  --font-title:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Mulish',system-ui,sans-serif;
+  --font-hand:'Caveat',cursive;
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-xl:28px; --r-pill:999px;
+  --sh-sm:0 1px 2px rgba(58,27,20,.06);
+  --sh-md:0 10px 26px rgba(58,27,20,.10);
+  --sh-lg:0 20px 50px rgba(107,24,21,.14);
+  --sh-btn:0 6px 16px rgba(234,28,36,.28);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-micro:150ms; --t-hover:220ms; --t-reveal:600ms;
+  --max:1140px;
+}
+
+/* ═══════════════════════════════════════════ RESET */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--creme);color:var(--marrom);font-size:17px;line-height:1.65;overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;font-family:var(--font-body);}
+h1,h2,h3{font-family:var(--font-title);text-wrap:balance;line-height:1.1;letter-spacing:-.02em;}
+p{text-wrap:pretty;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+/* ═══════════════════════════════════════════ LAYOUT */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px;}
+@media(min-width:640px){.wrap{padding:0 32px;}}
+@media(min-width:1024px){.wrap{padding:0 40px;}}
+
+/* ═══════════════════════════════════════════ HEADER */
+#hdr{position:sticky;top:0;z-index:100;background:rgba(251,244,233,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;}
+@media(min-width:640px){.hdr-inner{padding:14px 32px;}}
+@media(min-width:1024px){.hdr-inner{padding:16px 40px;max-width:var(--max);margin:0 auto;}}
+.hdr-logo{height:40px;width:auto;border-radius:var(--r-sm);flex-shrink:0;}
+.hdr-back{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;color:var(--red-700);
+  padding:10px 18px;border:2px solid var(--red);border-radius:var(--r-pill);background:#fff;
+  transition:background var(--t-micro) var(--ease),border-color var(--t-micro) var(--ease);}
+.hdr-back:hover{background:#FCEDED;border-color:var(--red-700);}
+
+/* ═══════════════════════════════════════════ PÁGINA LEGAL */
+.pp-head{padding:clamp(40px,7vw,72px) 0 clamp(24px,4vw,36px);}
+.pp-eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-700);margin-bottom:12px;}
+.pp-h1{font-size:clamp(32px,5vw,52px);font-weight:800;color:var(--vinho);}
+.pp-updated{margin-top:14px;font-size:14px;color:var(--marrom-2);}
+.pp-hand{font-family:var(--font-hand);color:var(--queijo-600);font-size:clamp(19px,2.6vw,24px);margin-top:6px;}
+
+.pp-doc{max-width:760px;padding-bottom:clamp(56px,8vw,96px);}
+.pp-intro{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--queijo);border-radius:var(--r-md);
+  padding:20px 22px;font-size:16px;color:var(--marrom-2);margin-bottom:40px;}
+.pp-doc section{margin-bottom:38px;scroll-margin-top:90px;}
+.pp-doc h2{font-size:clamp(20px,2.6vw,26px);font-weight:800;color:var(--vinho);margin-bottom:14px;
+  display:flex;align-items:baseline;gap:10px;}
+.pp-doc h2 .pp-num{font-size:14px;font-weight:800;color:var(--queijo-600);letter-spacing:.06em;flex-shrink:0;}
+.pp-doc h3{font-size:17px;font-weight:700;color:var(--marrom);margin:22px 0 8px;}
+.pp-doc p{font-size:16px;line-height:1.7;color:var(--marrom-2);margin-bottom:14px;}
+.pp-doc ul{list-style:none;margin:0 0 14px;}
+.pp-doc ul li{position:relative;padding-left:22px;font-size:16px;line-height:1.7;color:var(--marrom-2);margin-bottom:9px;}
+.pp-doc ul li::before{content:'';position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--queijo);}
+.pp-doc strong{color:var(--marrom);font-weight:700;}
+.pp-doc a{color:var(--red-700);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.pp-doc a:hover{color:var(--red);}
+
+/* tabela de cookies */
+.pp-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);margin-bottom:16px;}
+.pp-table{width:100%;border-collapse:collapse;min-width:520px;}
+.pp-table th{background:var(--queijo-50);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--vinho);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);}
+.pp-table td{font-size:14.5px;color:var(--marrom-2);padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;}
+.pp-table tr:last-child td{border-bottom:none;}
+.pp-table td strong{display:block;color:var(--marrom);margin-bottom:2px;}
+
+/* card de contato */
+.pp-contact{background:var(--vinho);border-radius:var(--r-lg);padding:26px 24px;box-shadow:var(--sh-md);}
+.pp-contact h2{color:#fff;margin-bottom:10px;}
+.pp-contact h2 .pp-num{color:var(--queijo);}
+.pp-contact p{color:#F3D9C6;}
+.pp-contact a{color:var(--queijo);}
+.pp-contact a:hover{color:#fff;}
+.pp-contact ul li{color:#F3D9C6;}
+.pp-contact ul li::before{background:var(--queijo);}
+.pp-contact strong{color:#fff;}
+
+/* botão gerenciar cookies */
+.pp-cookie-btn{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:12px 22px;border-radius:var(--r-pill);
+  background:var(--vinho);color:#FFF1E2;border:none;font-size:14.5px;font-weight:700;
+  box-shadow:0 6px 16px rgba(107,24,21,.24);transition:all var(--t-hover) var(--ease);}
+.pp-cookie-btn:hover{background:#54110F;transform:translateY(-2px);}
+.pp-cookie-btn:focus-visible{outline:3px solid var(--queijo);outline-offset:2px;}
+
+/* ═══════════════════════════════════════════ FOOTER */
+footer{background:var(--vinho);padding:clamp(40px,6vw,64px) 0 clamp(24px,3vw,32px);}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+@media(min-width:640px){.footer-grid{grid-template-columns:2fr 1fr 1fr;}}
+.footer-logo{height:44px;width:auto;border-radius:var(--r-sm);margin-bottom:14px;}
+.footer-tagline{font-size:15px;color:#F3D9C6;line-height:1.65;max-width:28ch;}
+.footer-hashtag{font-family:var(--font-hand);font-size:20px;color:var(--queijo);margin-top:10px;display:block;}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--queijo);margin-bottom:14px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links li a,.footer-links li button{font-size:14.5px;color:#F3D9C6;background:none;border:none;padding:0;text-align:left;
+  font-family:var(--font-body);transition:color var(--t-micro) var(--ease);}
+.footer-links li a:hover,.footer-links li button:hover{color:var(--queijo);}
+.footer-bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;}
+@media(min-width:640px){.footer-bottom{flex-direction:row;justify-content:space-between;align-items:center;}}
+.footer-bottom span,.footer-bottom a{font-size:12px;color:rgba(243,217,198,.6);}
+.footer-bottom a:hover{color:var(--queijo);}
+.footer-credit{margin-top:14px;text-align:center;font-size:11.5px;letter-spacing:.04em;color:rgba(243,217,198,.42);}
+.footer-credit a{color:rgba(250,173,61,.72);font-weight:700;transition:color var(--t-micro) var(--ease);}
+.footer-credit a:hover{color:var(--queijo);}
+
+/* ═══════════════════════════════════════════ FAB WHATSAPP */
+.fab-wpp{position:fixed;bottom:24px;right:18px;z-index:200;width:56px;height:56px;border-radius:50%;background:#25D366;border:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);display:flex;align-items:center;justify-content:center;
+  transition:transform var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease);}
+.fab-wpp:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(37,211,102,.52);}
+.fab-wpp svg{width:28px;height:28px;}
+</style>
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header id="hdr">
+  <div class="hdr-inner">
+    <a href="index.html" aria-label="Proteijo — voltar para a página inicial">
+      <img src="assets/logoproteijo.webp" alt="Proteijo — Pão de Queijo Artesanal" class="hdr-logo"/>
+    </a>
+    <a href="index.html" class="hdr-back">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Voltar ao site
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════ TÍTULO ════════ -->
+<div class="wrap pp-head">
+  <p class="pp-eyebrow">Documento legal</p>
+  <h1 class="pp-h1">Política de Privacidade</h1>
+  <p class="pp-updated">Última atualização: 10 de agosto de 2026</p>
+  <p class="pp-hand">transparência também é ingrediente 🧀</p>
+</div>
+
+<!-- ════════ CONTEÚDO ════════ -->
+<div class="wrap">
+  <div class="pp-doc">
+
+    <p class="pp-intro">
+      Esta política explica, em português claro, quais dados a Proteijo coleta quando você
+      usa nosso site ou fala com a gente, para que eles servem e o que você pode fazer a
+      respeito. Ela segue a <strong>Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</strong>.
+    </p>
+
+    <section id="controlador">
+      <h2><span class="pp-num">01</span> Quem é responsável pelos seus dados</h2>
+      <p>
+        O controlador dos dados tratados neste site é a <strong>Proteijo</strong>,
+        inscrita no CNPJ nº <strong>28.478.175/0001-28</strong>.
+      </p>
+      <p>
+        Qualquer dúvida, pedido ou reclamação sobre privacidade pode ser enviada para
+        <a href="mailto:proteijo@gmail.com">proteijo@gmail.com</a> — é o mesmo canal usado
+        para o exercício dos direitos descritos no item 07.
+      </p>
+    </section>
+
+    <section id="dados">
+      <h2><span class="pp-num">02</span> Quais dados coletamos</h2>
+
+      <h3>Dados que você nos fornece</h3>
+      <p>
+        Quando você fala com a gente pelo WhatsApp, por e-mail ou pelo Instagram, recebemos
+        o que você escreve: normalmente <strong>nome, telefone, e-mail</strong> e, no caso de
+        lojistas, <strong>dados da empresa</strong> (razão social, CNPJ, endereço de entrega).
+        Você decide o que enviar — não há formulário obrigatório neste site.
+      </p>
+
+      <h3>Dados coletados automaticamente</h3>
+      <p>
+        Como todo site, o nosso registra informações técnicas de navegação:
+      </p>
+      <ul>
+        <li>endereço IP e dados aproximados de localização (cidade/estado);</li>
+        <li>tipo de dispositivo, navegador e sistema operacional;</li>
+        <li>páginas visitadas, tempo de permanência e origem do acesso.</li>
+      </ul>
+      <p>
+        Esses dados são usados de forma agregada, para entender o que funciona no site — não
+        para identificar você individualmente.
+      </p>
+
+      <h3>O que não coletamos</h3>
+      <p>
+        Não pedimos nem armazenamos dados de pagamento, senhas ou documentos pessoais
+        neste site. Não vendemos dados para terceiros, em nenhuma hipótese.
+      </p>
+    </section>
+
+    <section id="finalidades">
+      <h2><span class="pp-num">03</span> Por que usamos esses dados</h2>
+      <ul>
+        <li><strong>Atender você</strong> — responder mensagens, informar onde comprar e conduzir negociações com lojistas. <em>Base legal: execução de contrato e procedimentos preliminares.</em></li>
+        <li><strong>Melhorar o site</strong> — entender quais páginas ajudam e quais atrapalham. <em>Base legal: consentimento (cookies analíticos) ou legítimo interesse.</em></li>
+        <li><strong>Divulgar a marca</strong> — medir campanhas e alcance quando houver anúncios. <em>Base legal: consentimento.</em></li>
+        <li><strong>Cumprir a lei</strong> — atender obrigações fiscais e regulatórias. <em>Base legal: cumprimento de obrigação legal.</em></li>
+      </ul>
+    </section>
+
+    <section id="cookies">
+      <h2><span class="pp-num">04</span> Cookies</h2>
+      <p>
+        Cookies são arquivos pequenos que ficam no seu navegador. Usamos as categorias abaixo:
+      </p>
+
+      <div class="pp-table-wrap">
+        <table class="pp-table">
+          <thead>
+            <tr><th>Categoria</th><th>Para que serve</th><th>Precisa de consentimento?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Necessários</strong></td>
+              <td>Fazem o site funcionar e guardam a sua própria escolha sobre cookies.</td>
+              <td>Não — sem eles o site não funciona.</td>
+            </tr>
+            <tr>
+              <td><strong>Analíticos</strong></td>
+              <td>Mostram, de forma agregada, quantas pessoas visitam o site e quais páginas elas veem.</td>
+              <td>Sim.</td>
+            </tr>
+            <tr>
+              <td><strong>Marketing</strong></td>
+              <td>Medem o resultado de anúncios e evitam mostrar o mesmo anúncio repetidamente.</td>
+              <td>Sim.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Na sua primeira visita aparece um aviso para você aceitar ou recusar os cookies não
+        essenciais. Enquanto você não aceitar, os cookies analíticos e de marketing ficam
+        bloqueados. Você pode mudar de ideia quando quiser:
+      </p>
+      <p>
+        <button type="button" class="pp-cookie-btn" onclick="window.proteijoCookies && window.proteijoCookies.open()">
+          🍪 Gerenciar cookies
+        </button>
+      </p>
+      <p>
+        Também dá para bloquear ou apagar cookies direto nas configurações do seu navegador —
+        nesse caso, algumas partes do site podem se comportar de forma diferente.
+      </p>
+    </section>
+
+    <section id="compartilhamento">
+      <h2><span class="pp-num">05</span> Com quem compartilhamos</h2>
+      <p>
+        Compartilhamos dados apenas com quem é necessário para o site e o atendimento funcionarem:
+      </p>
+      <ul>
+        <li><strong>Provedor de hospedagem</strong> do site, que armazena os arquivos e registra os acessos;</li>
+        <li><strong>Plataformas de mensagem</strong> que você escolhe usar (WhatsApp/Meta, Instagram/Meta);</li>
+        <li><strong>Ferramentas de medição e anúncios</strong> (como Google Analytics e Meta), somente se você aceitar os cookies correspondentes;</li>
+        <li><strong>Autoridades públicas</strong>, quando houver obrigação legal ou ordem judicial.</li>
+      </ul>
+      <p>
+        Alguns desses serviços são operados por empresas fora do Brasil, o que pode envolver
+        transferência internacional de dados, sempre com as salvaguardas previstas na LGPD.
+      </p>
+    </section>
+
+    <section id="seguranca">
+      <h2><span class="pp-num">06</span> Segurança e prazo de guarda</h2>
+      <p>
+        Adotamos medidas técnicas e administrativas razoáveis para proteger seus dados contra
+        acesso não autorizado, perda ou uso indevido. Nenhum sistema é 100% infalível, mas
+        tratamos qualquer incidente com seriedade e comunicamos os envolvidos e a ANPD quando
+        a lei exigir.
+      </p>
+      <p>
+        Guardamos os dados apenas pelo tempo necessário para as finalidades do item 03 ou pelos
+        prazos legais aplicáveis. Depois disso, eles são eliminados ou anonimizados.
+      </p>
+    </section>
+
+    <section id="direitos">
+      <h2><span class="pp-num">07</span> Seus direitos</h2>
+      <p>A LGPD garante a você o direito de:</p>
+      <ul>
+        <li>confirmar se tratamos seus dados e acessar o que temos;</li>
+        <li>corrigir dados incompletos, desatualizados ou incorretos;</li>
+        <li>pedir anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+        <li>solicitar a portabilidade dos dados a outro fornecedor;</li>
+        <li>revogar o consentimento a qualquer momento;</li>
+        <li>se opor a um tratamento e pedir informação sobre com quem compartilhamos dados.</li>
+      </ul>
+      <p>
+        Para exercer qualquer um deles, escreva para
+        <a href="mailto:proteijo@gmail.com">proteijo@gmail.com</a>. Respondemos no menor prazo
+        possível, respeitando os limites da lei. Podemos pedir alguma informação adicional
+        apenas para confirmar que é você mesmo quem está solicitando.
+      </p>
+    </section>
+
+    <section id="menores">
+      <h2><span class="pp-num">08</span> Crianças e adolescentes</h2>
+      <p>
+        Nosso site é voltado ao público adulto — quem compra, revende e decide. Não coletamos
+        intencionalmente dados de menores de 18 anos. Se identificarmos esse tipo de coleta sem
+        o consentimento dos responsáveis, apagaremos os dados.
+      </p>
+    </section>
+
+    <section id="alteracoes">
+      <h2><span class="pp-num">09</span> Mudanças nesta política</h2>
+      <p>
+        Podemos atualizar esta política quando mudarmos alguma prática ou quando a legislação
+        exigir. A data de "última atualização" no topo sempre indica a versão vigente. Se a
+        mudança for relevante, avisaremos de forma destacada no site.
+      </p>
+    </section>
+
+    <section id="contato" class="pp-contact">
+      <h2><span class="pp-num">10</span> Fale com a gente</h2>
+      <p>Qualquer dúvida sobre privacidade, é só chamar:</p>
+      <ul>
+        <li><strong>E-mail:</strong> <a href="mailto:proteijo@gmail.com">proteijo@gmail.com</a></li>
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/5512996315241" target="_blank" rel="noopener">(12) 99631-5241</a></li>
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/proteijo" target="_blank" rel="noopener">@proteijo</a></li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<!-- ════════ FOOTER ════════ -->
+<footer aria-label="Rodapé">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logoproteijo.webp" alt="Proteijo" class="footer-logo" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.25));"/>
+        <p class="footer-tagline">Pão de queijo feito com muuuuito queijo Minas Frescal. Artesanal, proteico, sem glúten.</p>
+        <span class="footer-hashtag">#CriandoFilhosFortes</span>
+      </div>
+      <div>
+        <p class="footer-col-title">Navegação</p>
+        <ul class="footer-links">
+          <li><a href="index.html#diferenciais">Produto</a></li>
+          <li><a href="index.html#ingredientes">Nutricional</a></li>
+          <li><a href="index.html#lojistas">Lojistas</a></li>
+          <li><a href="index.html#prova">Depoimentos</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contato</p>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/5512996315241" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://instagram.com/proteijo" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:proteijo@gmail.com">E-mail</a></li>
+          <li><button type="button" onclick="window.proteijoCookies && window.proteijoCookies.open()">Gerenciar cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Proteijo · Pão de Queijo Artesanal · CNPJ 28.478.175/0001-28</span>
+      <a href="privacidade.html">Política de Privacidade</a>
+    </div>
+    <p class="footer-credit">Site desenvolvido por <a href="https://vsexperience.com.br/" target="_blank" rel="noopener">VS Experience</a></p>
+  </div>
+</footer>
+
+<!-- FAB WhatsApp -->
+<a href="https://wa.me/5512996315241" class="fab-wpp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.103 1.51 5.827L.057 23.804a.5.5 0 0 0 .61.63l6.101-1.6A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.668-.504-5.215-1.386l-.374-.214-3.873 1.015 1.033-3.77-.23-.382A9.97 9.97 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+</a>
+
+<script src="assets/cookies.js" defer></script>
+</body>
+</html>

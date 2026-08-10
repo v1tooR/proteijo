@@ -614,11 +614,12 @@ footer{background:var(--vinho);padding:clamp(40px,6vw,64px) 0 clamp(24px,3vw,32p
 .footer-hashtag{font-family:var(--font-hand);font-size:20px;color:var(--queijo);margin-top:10px;display:block;}
 .footer-col-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--queijo);margin-bottom:14px;}
 .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
-.footer-links li a{font-size:14.5px;color:#F3D9C6;transition:color var(--t-micro) var(--ease);}
-.footer-links li a:hover{color:var(--queijo);}
+.footer-links li a,.footer-links li button{font-size:14.5px;color:#F3D9C6;background:none;border:none;padding:0;text-align:left;font-family:var(--font-body);transition:color var(--t-micro) var(--ease);}
+.footer-links li a:hover,.footer-links li button:hover{color:var(--queijo);}
 .footer-bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;}
 @media(min-width:640px){.footer-bottom{flex-direction:row;justify-content:space-between;align-items:center;}}
-.footer-bottom span{font-size:12px;color:rgba(243,217,198,.6);}
+.footer-bottom span,.footer-bottom a{font-size:12px;color:rgba(243,217,198,.6);transition:color var(--t-micro) var(--ease);}
+.footer-bottom a:hover{color:var(--queijo);}
 .footer-credit{margin-top:14px;text-align:center;font-size:11.5px;letter-spacing:.04em;color:rgba(243,217,198,.42);}
 .footer-credit a{color:rgba(250,173,61,.72);font-weight:700;transition:color var(--t-micro) var(--ease);}
 .footer-credit a:hover{color:var(--queijo);}
@@ -1438,12 +1439,13 @@ footer{background:var(--vinho);padding:clamp(40px,6vw,64px) 0 clamp(24px,3vw,32p
           <li><a href="https://wa.me/5512996315241" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://instagram.com/proteijo" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="mailto:proteijo@gmail.com">E-mail</a></li>
+          <li><button type="button" onclick="window.proteijoCookies && window.proteijoCookies.open()">Gerenciar cookies</button></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Proteijo · Pão de Queijo Artesanal · CNPJ 28.478.175/0001-28</span>
-      <span>Política de Privacidade</span>
+      <a href="privacidade.html">Política de Privacidade</a>
     </div>
     <p class="footer-credit">Site desenvolvido por <a href="https://vsexperience.com.br/" target="_blank" rel="noopener">VS Experience</a></p>
   </div>
@@ -1559,5 +1561,6 @@ function toggleFaq(btn) {
 }
 </script>
 
+<script src="assets/cookies.js" defer></script>
 </body>
 </html>
