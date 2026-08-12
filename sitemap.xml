@@ -17,4 +17,10 @@
       <image:caption>Pão de queijo artesanal Proteijo feito com Queijo Minas Frescal.</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://proteijo.com.br/privacidade.html</loc>
+    <lastmod>2026-08-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
