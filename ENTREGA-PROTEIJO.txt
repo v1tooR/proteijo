@@ -1,0 +1,520 @@
+================================================================================
+                    PROTEIJO - DOCUMENTO DE ENTREGA DO PROJETO
+                         Site institucional / landing page
+================================================================================
+
+Cliente ........ Proteijo - Pao de Queijo Artesanal (CNPJ 28.478.175/0001-28)
+Desenvolvimento  VS Experience - https://vsexperience.com.br/
+Dominio .......  https://proteijo.com.br/
+Data ..........  10 de agosto de 2026
+Arquivo ....... codificacao UTF-8
+
+
+--------------------------------------------------------------------------------
+SUMARIO
+--------------------------------------------------------------------------------
+
+  1. O QUE FOI ENTREGUE
+  2. TECNOLOGIA UTILIZADA
+  3. ESTRUTURA DE ARQUIVOS
+  4. COMO SUBIR EM HOSPEDAGEM
+  5. CONFIGURACAO DE DOMINIO E HTTPS
+  6. CHECKLIST PONTO A PONTO APOS PUBLICAR
+  7. AMBIENTE DE DESENVOLVIMENTO
+  8. COMO EDITAR O SITE (guia por tipo de alteracao)
+  9. COOKIES E LGPD - COMO FUNCIONA
+ 10. COMO INSTALAR GOOGLE ANALYTICS / META PIXEL
+ 11. MANUTENCAO E SEO
+ 12. PENDENCIAS E PONTOS DE ATENCAO
+ 13. SUPORTE
+
+
+--------------------------------------------------------------------------------
+1. O QUE FOI ENTREGUE
+--------------------------------------------------------------------------------
+
+  - Landing page institucional completa (index.html), com secoes de produto,
+    tabela nutricional, area para lojistas, prova social, FAQ e chamadas para
+    acao. Responsiva (celular, tablet e desktop).
+
+  - Pagina de Politica de Privacidade (privacidade.html), escrita conforme a
+    LGPD (Lei 13.709/2018), com 10 secoes e a mesma identidade visual do site.
+
+  - Aviso de cookies (assets/cookies.js), com aceite e recusa, memoria da
+    escolha do visitante e bloqueio previo de analytics e anuncios.
+
+  - Pacote de SEO tecnico: dados estruturados JSON-LD, meta tags Open Graph e
+    Twitter Card, sitemap.xml, robots.txt, favicon, icone de app e manifest.
+
+  - Wireframe e documentacao do design system (arquivos de apoio, nao publicados).
+
+
+--------------------------------------------------------------------------------
+2. TECNOLOGIA UTILIZADA
+--------------------------------------------------------------------------------
+
+  Site 100% estatico: HTML, CSS e JavaScript puros.
+
+  O que isso significa na pratica:
+
+    - NAO precisa de PHP, banco de dados, Node.js, WordPress ou qualquer painel.
+    - NAO tem processo de build. Nao existe "npm install" nem compilacao.
+      O arquivo que voce edita e exatamente o arquivo que vai para o ar.
+    - Funciona em qualquer hospedagem que sirva arquivos, da mais simples
+      (hospedagem compartilhada com FTP) as gratuitas (Netlify, Vercel,
+      GitHub Pages, Cloudflare Pages).
+    - Custo de hospedagem baixo ou zero, e praticamente nenhuma manutencao
+      de servidor.
+
+  O CSS e o JavaScript da home estao embutidos dentro do proprio index.html.
+  A unica dependencia externa sao as fontes do Google Fonts (Bricolage
+  Grotesque, Mulish e Caveat), carregadas por CDN.
+
+
+--------------------------------------------------------------------------------
+3. ESTRUTURA DE ARQUIVOS
+--------------------------------------------------------------------------------
+
+  ARQUIVOS QUE DEVEM IR PARA A HOSPEDAGEM
+  ---------------------------------------
+
+    index.html ................ Pagina principal (HTML + CSS + JS embutidos)
+    privacidade.html .......... Politica de Privacidade
+    robots.txt ................ Instrucoes para buscadores
+    sitemap.xml ............... Mapa do site para o Google
+    favicon.svg ............... Icone da aba do navegador
+    apple-touch-icon.png ...... Icone para iPhone/iPad
+    site.webmanifest .......... Configuracao de app (PWA basico)
+
+    assets/
+      cookies.js .............. Aviso de cookies (usado pelas duas paginas)
+      logoproteijo.webp ....... Logo principal
+      seo/og-proteijo.jpg ..... Imagem de compartilhamento em redes sociais
+      site/ ................... Fotos usadas nas secoes do site
+      logos_clientes/ ......... Logos dos parceiros e pontos de venda
+
+    DSProteijo/
+      assets/ ................. ATENCAO: esta pasta e OBRIGATORIA.
+                                A home usa 4 imagens dela, incluindo a foto
+                                principal do topo (cheese-pull.jpg). Se ela
+                                nao subir, o site abre com imagens quebradas.
+
+  ARQUIVOS QUE NAO PRECISAM IR PARA A HOSPEDAGEM
+  ----------------------------------------------
+
+    wireframe.html ............ Prototipo de layout (documento de trabalho)
+    DSProteijo/index.html ..... Documentacao do design system
+    DSProteijo/support.js ..... Script da documentacao
+    DSProteijo/uploads/ ....... Fotos brutas de referencia (7,8 MB)
+    README.md ................. Notas tecnicas
+    ENTREGA-PROTEIJO.txt ...... Este documento
+    .git/ ..................... Historico de versoes
+
+  Subir esses arquivos nao quebra nada, so ocupa espaco. Os prototipos ja
+  estao marcados com "noindex", entao nao aparecem no Google mesmo se subirem.
+
+  Peso aproximado do site em producao: cerca de 6 MB, quase tudo em imagens.
+
+
+--------------------------------------------------------------------------------
+4. COMO SUBIR EM HOSPEDAGEM
+--------------------------------------------------------------------------------
+
+  Escolha UMA das tres opcoes abaixo. A opcao A e a mais comum em hospedagem
+  contratada no Brasil; a opcao B e a mais pratica e nao tem custo.
+
+
+  OPCAO A - HOSPEDAGEM TRADICIONAL (cPanel, Hostgator, Locaweb, KingHost...)
+  -------------------------------------------------------------------------
+
+    1. Acesse o painel da hospedagem e abra o Gerenciador de Arquivos
+       (ou conecte por FTP com FileZilla, usando os dados que a hospedagem
+       enviou por e-mail).
+
+    2. Entre na pasta public_html (em alguns servidores chama-se www ou
+       htdocs). Essa e a pasta que fica visivel na internet.
+
+    3. Se existir algum arquivo de "site em construcao" ali dentro
+       (geralmente index.html ou default.html), apague ou renomeie antes.
+
+    4. Envie os arquivos e pastas listados no item 3 deste documento,
+       MANTENDO A MESMA ESTRUTURA DE PASTAS. O index.html precisa ficar na
+       raiz de public_html, e nao dentro de uma subpasta.
+
+       Dica: compacte tudo em um .zip, envie so o .zip e use a opcao
+       "Extrair" do gerenciador de arquivos. E muito mais rapido do que
+       enviar centenas de arquivos um a um.
+
+    5. Abra o dominio no navegador e confira se o site aparece.
+
+
+  OPCAO B - NETLIFY OU VERCEL (gratuito, recomendado)
+  ---------------------------------------------------
+
+    Metodo rapido (arrastar e soltar):
+
+      1. Crie uma conta em https://app.netlify.com
+      2. Va em "Add new site" > "Deploy manually".
+      3. Arraste a pasta do projeto para a area indicada.
+      4. O site entra no ar em segundos, num endereco provisorio
+         (algo como proteijo-abc123.netlify.app).
+      5. Em "Domain settings", adicione o dominio proteijo.com.br e siga
+         as instrucoes de DNS que a plataforma mostrar.
+
+    Metodo com atualizacao automatica (via GitHub):
+
+      1. O projeto ja esta versionado no GitHub (v1tooR/proteijo).
+      2. Em "Add new site" > "Import an existing project", conecte a conta
+         do GitHub e escolha o repositorio.
+      3. Deixe os campos de build vazios (nao ha build) e defina o diretorio
+         de publicacao como a raiz do projeto.
+      4. A partir dai, todo commit enviado para a branch principal publica
+         o site sozinho.
+
+
+  OPCAO C - GITHUB PAGES (gratuito)
+  ---------------------------------
+
+    1. No GitHub, abra o repositorio > Settings > Pages.
+    2. Em "Source", escolha a branch principal (main) e a pasta raiz (/).
+    3. Salve. O site fica disponivel em alguns minutos.
+    4. Para usar o dominio proprio, informe proteijo.com.br no campo
+       "Custom domain" e configure o DNS conforme o item 5.
+
+    Observacao: no GitHub Pages o repositorio precisa ser publico para o
+    plano gratuito, e todos os arquivos do repositorio ficam acessiveis.
+
+
+--------------------------------------------------------------------------------
+5. CONFIGURACAO DE DOMINIO E HTTPS
+--------------------------------------------------------------------------------
+
+  O dominio proteijo.com.br e registrado no Registro.br. As alteracoes de DNS
+  sao feitas la (ou no painel de quem administra o DNS).
+
+  Para hospedagem tradicional:
+    Aponte os servidores de nome (DNS) do Registro.br para os servidores que
+    a hospedagem informou. Costumam ter o formato ns1.hospedagem.com.br e
+    ns2.hospedagem.com.br.
+
+  Para Netlify, Vercel ou GitHub Pages:
+    A plataforma vai pedir um destes dois tipos de registro:
+
+      Registro A     @      aponta para o IP informado pela plataforma
+      Registro CNAME www    aponta para o endereco informado pela plataforma
+
+  A propagacao do DNS leva de alguns minutos ate 24 horas.
+
+  HTTPS (cadeado): e obrigatorio. O site inteiro declara URLs com https://,
+  e o Google penaliza site sem certificado.
+    - Netlify, Vercel e GitHub Pages emitem o certificado automaticamente,
+      de graca, assim que o dominio e apontado.
+    - Em hospedagem tradicional, ative o Let's Encrypt no painel (procure
+      por "SSL/TLS" ou "Certificado SSL") e ligue tambem o redirecionamento
+      automatico de http para https.
+
+  Defina uma versao unica do endereco (com www ou sem www) e redirecione a
+  outra para ela. O site esta configurado como https://proteijo.com.br/
+  (sem www), entao o ideal e redirecionar www para a versao sem www.
+
+
+--------------------------------------------------------------------------------
+6. CHECKLIST PONTO A PONTO APOS PUBLICAR
+--------------------------------------------------------------------------------
+
+  Marque cada item depois de conferir no site ja publicado:
+
+  [ ] A home abre em https://proteijo.com.br/ com o cadeado de seguranca.
+  [ ] Todas as imagens carregam, principalmente a foto grande do topo.
+  [ ] O menu (hamburguer) abre e fecha no celular.
+  [ ] Os botoes de WhatsApp abrem a conversa com o numero (12) 99631-5241.
+  [ ] O link do Instagram abre o perfil @proteijo.
+  [ ] O link "Politica de Privacidade" no rodape abre a pagina correta.
+  [ ] O aviso de cookies aparece na primeira visita.
+  [ ] Ao clicar em "Aceitar cookies", o aviso some e nao volta ao recarregar.
+  [ ] O botao "Gerenciar cookies" no rodape reabre o aviso.
+  [ ] https://proteijo.com.br/robots.txt abre e mostra texto.
+  [ ] https://proteijo.com.br/sitemap.xml abre e mostra o XML.
+  [ ] O site foi testado em celular real, nao so na simulacao do navegador.
+  [ ] Cadastre o dominio no Google Search Console e envie o sitemap.
+  [ ] Cole o endereco do site no Facebook Sharing Debugger e no validador de
+      dados estruturados do Google (Rich Results Test) e confira se a imagem
+      e o titulo de compartilhamento aparecem certos.
+
+
+--------------------------------------------------------------------------------
+7. AMBIENTE DE DESENVOLVIMENTO
+--------------------------------------------------------------------------------
+
+  O QUE E PRECISO
+  ---------------
+
+    Apenas um editor de texto. Recomendado: Visual Studio Code (gratuito,
+    https://code.visualstudio.com). Nao ha instalacao de dependencias.
+
+  ABRINDO O SITE LOCALMENTE
+  -------------------------
+
+    Modo simples: clique duas vezes em index.html. Abre no navegador.
+    Serve para conferir textos e layout.
+
+    Modo recomendado: rodar um servidor local. E necessario para testar o
+    aviso de cookies e a navegacao entre as paginas do jeito que vai
+    funcionar de verdade no ar.
+
+      Com a extensao Live Server do VS Code:
+        Instale a extensao "Live Server", clique com o botao direito em
+        index.html e escolha "Open with Live Server". O navegador abre e
+        atualiza sozinho a cada alteracao salva.
+
+      Ou, se tiver Python instalado, pelo terminal na pasta do projeto:
+        python -m http.server 4173
+        Depois acesse http://localhost:4173 no navegador.
+
+  VERSIONAMENTO
+  -------------
+
+    O projeto usa Git e esta hospedado no GitHub em v1tooR/proteijo.
+    Fluxo sugerido: crie uma branch para cada alteracao, teste localmente,
+    e so depois envie para a branch principal.
+
+
+--------------------------------------------------------------------------------
+8. COMO EDITAR O SITE (guia por tipo de alteracao)
+--------------------------------------------------------------------------------
+
+  TROCAR UM TEXTO
+  ---------------
+    Abra index.html no editor, use Ctrl+F para localizar a frase atual e
+    edite. As secoes estao separadas por comentarios bem visiveis, no
+    formato: <!-- ==== S1 HERO ==== -->
+
+  TROCAR UMA FOTO
+  ---------------
+    Coloque a nova imagem em assets/site/ e atualize o caminho no atributo
+    src da tag <img> correspondente.
+
+    Sempre preencha o atributo alt com a descricao da imagem. Ele e lido por
+    leitores de tela e conta para o SEO.
+
+    Antes de subir qualquer foto, reduza o peso em https://squoosh.app ou
+    https://tinypng.com. O formato WebP costuma ficar bem menor que JPG com
+    a mesma qualidade.
+
+  MUDAR CORES OU FONTES
+  ---------------------
+    Todas as cores, fontes, arredondamentos e sombras do site estao definidos
+    num unico bloco no topo do CSS, chamado TOKENS - Design System Proteijo
+    (por volta da linha 188 do index.html).
+
+    Alterar a cor ali muda o site inteiro de uma vez. As principais sao:
+
+      --red      #EA1C24   vermelho da marca (botoes principais)
+      --vinho    #6B1815   vinho escuro (titulos, rodape)
+      --queijo   #FAAD3D   amarelo queijo (destaques)
+      --creme    #FBF4E9   fundo das paginas
+      --marrom   #3A2A22   cor do texto
+
+    A pagina privacidade.html tem o mesmo bloco de tokens no topo. Se mudar
+    a paleta, atualize os dois arquivos para nao ficarem diferentes.
+
+  MUDAR DADOS DA EMPRESA (CNPJ, e-mail, telefone)
+  -----------------------------------------------
+    Esses dados aparecem em mais de um lugar. Ao alterar, verifique todos:
+      - index.html: bloco JSON-LD no topo (dentro de <script
+        type="application/ld+json">), rodape e links de WhatsApp
+      - privacidade.html: secoes 01 e 10
+      - ENTREGA-PROTEIJO.txt: cabecalho deste documento
+
+  ADICIONAR UMA PAGINA NOVA
+  -------------------------
+    O caminho mais rapido e duplicar privacidade.html, que ja tem cabecalho,
+    rodape, tokens e a chamada do aviso de cookies prontos. Troque o conteudo
+    do meio, ajuste o <title>, a meta description e o link canonical, e
+    inclua a nova URL no sitemap.xml.
+
+
+--------------------------------------------------------------------------------
+9. COOKIES E LGPD - COMO FUNCIONA
+--------------------------------------------------------------------------------
+
+  O arquivo assets/cookies.js cuida de tudo. Ele e chamado no <head> das duas
+  paginas e faz o seguinte:
+
+    1. Antes de qualquer outro script, bloqueia previamente armazenamento de
+       analytics e de anuncios (padrao Google Consent Mode v2).
+    2. Na primeira visita, exibe o aviso com "Aceitar cookies" e "So os
+       essenciais".
+    3. Guarda a escolha no navegador do visitante, na chave
+       proteijo_consent_v1.
+    4. Se aceito, libera as ferramentas de medicao. Se recusado, elas
+       continuam bloqueadas.
+    5. Em visitas seguintes o aviso nao reaparece, mas a escolha continua
+       valendo.
+
+  O visitante pode mudar de ideia a qualquer momento pelo botao
+  "Gerenciar cookies", que existe no rodape das duas paginas e tambem dentro
+  da secao 04 da Politica de Privacidade.
+
+  PARA TESTAR O AVISO DE NOVO
+  ---------------------------
+    Abra o site, pressione F12, va na aba Console, cole o comando abaixo e
+    pressione Enter:
+
+      localStorage.clear(); location.reload()
+
+    Ou simplesmente abra o site numa janela anonima.
+
+  IMPORTANTE: o aviso e o bloqueio previo ja estao prontos, mas hoje o site
+  nao carrega nenhuma ferramenta de rastreamento. Ou seja, ate instalar o
+  Google Analytics, nao ha o que bloquear - a estrutura esta preparada para
+  quando houver trafego.
+
+
+--------------------------------------------------------------------------------
+10. COMO INSTALAR GOOGLE ANALYTICS / META PIXEL
+--------------------------------------------------------------------------------
+
+  A ordem dos scripts importa. O arquivo cookies.js PRECISA continuar sendo
+  carregado antes de qualquer tag de medicao, senao o consentimento nao e
+  respeitado e o site fica irregular perante a LGPD.
+
+  PASSO A PASSO (Google Analytics 4)
+  ----------------------------------
+
+    1. Crie a propriedade no Google Analytics e copie o codigo de medicao
+       (formato G-XXXXXXXXXX).
+
+    2. Em index.html, localize estas linhas no <head>:
+
+         <!-- Consentimento de cookies (LGPD) ... -->
+         <script src="assets/cookies.js"></script>
+
+    3. Cole o codigo do Google LOGO ABAIXO dessas linhas (nunca acima):
+
+         <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+         <script>
+           window.dataLayer = window.dataLayer || [];
+           function gtag(){dataLayer.push(arguments);}
+           gtag('js', new Date());
+           gtag('config', 'G-XXXXXXXXXX');
+         </script>
+
+    4. Repita exatamente o mesmo procedimento em privacidade.html, para medir
+       as duas paginas.
+
+    5. Nao e preciso alterar o arquivo cookies.js. Ele ja conversa com o
+       Google automaticamente: enquanto o visitante nao aceitar, o Analytics
+       nao grava cookies; assim que aceitar, passa a gravar.
+
+  PARA O META PIXEL (Facebook/Instagram): mesma regra. Cole o codigo do pixel
+  depois da linha do cookies.js.
+
+  DEPOIS DE INSTALAR, ATUALIZE A POLITICA DE PRIVACIDADE
+  -----------------------------------------------------
+    A secao 05 (Com quem compartilhamos) ja cita Google e Meta como possiveis
+    destinatarios. Confira se o texto continua condizente com as ferramentas
+    realmente instaladas e atualize a data de "ultima atualizacao" no topo da
+    pagina privacidade.html.
+
+
+--------------------------------------------------------------------------------
+11. MANUTENCAO E SEO
+--------------------------------------------------------------------------------
+
+  SEMPRE QUE ALTERAR CONTEUDO RELEVANTE
+  -------------------------------------
+    1. Em index.html, no bloco JSON-LD, atualize o campo "dateModified"
+       (hoje esta em 2026-08-03) para a data da alteracao.
+    2. Em sitemap.xml, atualize a tag <lastmod> da pagina alterada.
+    3. Use sempre o formato de data AAAA-MM-DD.
+
+  SE O DOMINIO MUDAR
+  ------------------
+    Varias URLs absolutas apontam para https://proteijo.com.br/. Se o
+    endereco mudar, e obrigatorio atualizar:
+      - index.html (canonical, Open Graph, Twitter Card e todo o JSON-LD)
+      - privacidade.html (canonical e Open Graph)
+      - sitemap.xml (todas as tags <loc>)
+      - robots.txt (linha do Sitemap)
+
+  ACOMPANHAMENTO RECOMENDADO
+  --------------------------
+    - Google Search Console: erros de indexacao e termos de busca.
+    - PageSpeed Insights (https://pagespeed.web.dev): velocidade do site.
+      Rode depois de qualquer troca de imagem.
+
+  BACKUP
+  ------
+    O historico completo esta no GitHub. Ainda assim, mantenha uma copia
+    compactada da pasta do projeto em outro lugar (Google Drive, HD externo).
+
+
+--------------------------------------------------------------------------------
+12. PENDENCIAS E PONTOS DE ATENCAO
+--------------------------------------------------------------------------------
+
+  Sao itens que dependem de decisao ou de informacao do cliente. Nenhum deles
+  impede a publicacao, mas todos merecem atencao.
+
+  1) IMAGEM PRINCIPAL PESADA - impacto na velocidade
+     A foto do topo (DSProteijo/assets/cheese-pull.jpg) tem 2,4 MB. E a
+     primeira imagem que carrega e a que mais pesa na nota de velocidade,
+     principalmente no celular com internet movel. Recomendado converter
+     para WebP e reduzir para algo em torno de 200 a 300 KB. Outras imagens
+     da mesma pasta tambem passam de 1 MB.
+
+  2) POLITICA DE PRIVACIDADE - revisao juridica
+     O texto foi escrito com base na LGPD e reflete o que o site realmente
+     faz hoje, mas nao substitui a analise de um advogado. Recomendada
+     revisao antes ou logo apos a publicacao, com atencao as secoes 03
+     (bases legais) e 05 (compartilhamento de dados).
+
+  3) POLITICA DE PRIVACIDADE - dados faltantes
+     Faltam duas informacoes que nao foram fornecidas:
+       - endereco completo do controlador (a empresa);
+       - nome e contato do Encarregado de Dados (DPO), que a LGPD pede que
+         seja indicado publicamente.
+     Assim que definidos, devem ser incluidos nas secoes 01 e 10.
+
+  4) E-MAIL PROFISSIONAL
+     Hoje o contato oficial e proteijo@gmail.com. Com o dominio proprio ja
+     ativo, vale criar contas como contato@proteijo.com.br e
+     privacidade@proteijo.com.br. Passa mais credibilidade e separa os
+     assuntos. Se mudar, atualize o rodape, o JSON-LD e a Politica de
+     Privacidade.
+
+  5) CONFERIR DADOS CADASTRAIS
+     CNPJ, ano de fundacao (2016) e e-mail aparecem no JSON-LD, que e lido
+     pelo Google e pode ser exibido nos resultados de busca. Confirme se
+     batem com o cadastro oficial da empresa.
+
+  6) SEM MEDICAO DE TRAFEGO ATE AGORA
+     O site nao possui Google Analytics instalado. Enquanto nao houver, nao
+     havera dados de visitas. Ver item 10 para instalar.
+
+  7) PAGINA DE PRIVACIDADE NAO ESTA NO MENU
+     O acesso a Politica de Privacidade e feito pelo rodape, que e o padrao
+     de mercado. Se preferir que apareca tambem no menu principal, e um
+     ajuste simples.
+
+
+--------------------------------------------------------------------------------
+13. SUPORTE
+--------------------------------------------------------------------------------
+
+  Desenvolvimento e manutencao:
+
+    VS Experience
+    https://vsexperience.com.br/
+
+  Ao relatar um problema, ajuda muito enviar:
+    - o endereco da pagina onde aconteceu;
+    - o aparelho e o navegador usados (ex.: iPhone / Safari, PC / Chrome);
+    - uma captura de tela ou video curto do que aconteceu.
+
+
+================================================================================
+                         Fim do documento de entrega
+              Proteijo - feito com muuuuito queijo Minas Frescal
+================================================================================

@@ -100,11 +100,12 @@
 
   function show() {
     if (!el) build();
-    requestAnimationFrame(function () {
-      el.classList.add('open');
-      document.body.classList.add('pj-cc-open');
-      document.documentElement.style.setProperty('--pj-cc-h', el.offsetHeight + 'px');
-    });
+    /* força reflow para a transição rodar — sem depender de
+       requestAnimationFrame, que não dispara em aba em segundo plano */
+    var h = el.offsetHeight;
+    el.classList.add('open');
+    document.body.classList.add('pj-cc-open');
+    document.documentElement.style.setProperty('--pj-cc-h', h + 'px');
   }
 
   function hide() {
